@@ -1,11 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ThreeJS Starter</title>
+    <meta charset="utf-8">
+    <title>test three.js</title>
+    <script type="module" src="script.js"></script>
 </head>
+
 <body>
-    <canvas class="webgl"></canvas>
+
+    <div class="visu-wrapper">
+        <canvas class="visu" id="visu">
+        </canvas>
+        <div class="progress">
+            <div id="progress-value"></div>
+        </div>
+    </div>
+
+
+
+    <div class="parametre">
+        <button id="taille-visu">agrandir/reduire</button>
+        <button id="plein-ecran">plein ecran</button>
+        <button id="texture">texture</button>
+        <button id="m1">modele 1</button>
+        <button id="m2">modele 2</button>
+    </div>
+
+
 </body>
+
 </html>

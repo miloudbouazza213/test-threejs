@@ -4,17 +4,71 @@
     padding: 0;
 }
 
-html,
-body
-{
+body {
+    margin: 0;
     height: 100vh;
-    font-family: 'Poppins';
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.webgl
-{
+.parametre{
     position: fixed;
-    top: 0;
-    left: 0;
-    outline: none;
+    bottom: 0px;
+    width: 100vw;
+    display: flex;
+    justify-content: space-around;
+    background: rgb(83, 83, 83);
 }
+
+
+/*visualisateur 3d*/
+
+
+.visu {
+    width: 500px;
+    height: 500px;
+    background: #000;
+    box-sizing: border-box;
+  }
+
+  .visu:-webkit-full-screen,.visu:fullscreen  {
+    width: 100%;
+    height: 100%;
+  }
+
+.visu-wrapper { 
+    position:relative ;
+    overflow: hidden;
+} 
+
+/* progress bar*/
+  .progress {
+    position:absolute; 
+    top:20px;
+    left: 10%;
+    justify-content: flex-start;
+    border-radius: 100px;
+    align-items: center;
+    display: flex;
+    height: 20px;
+    width: 80%;
+  }
+  
+  #progress-value {
+    /*animation: load 3s normal forwards;*/
+    box-shadow: 0 10px 40px -10px blue;
+    border-radius: 100px;
+    background: #fff;
+    height: 10px;
+    width: 0;
+  }
+  
+  @keyframes load {
+    0% { width: 0; }
+    
+    100% { 
+    width: 100%;
+    visibility: hidden;
+     }
+  }
