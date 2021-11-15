@@ -299,10 +299,10 @@ function afficherMasquerTextureGLTF() {
     if (modele_sur_scene && test == false) {
         //parcourir toute l'arboressence pour trouver les enfant de type mesh 
         // contenant les texture et sauvegarder la texture avant de la retirer
-        modele_sur_scene.traverse(function (child) {
+        modele_materials.clear()
 
+        modele_sur_scene.traverse(function (child) {
             if (child.isMesh) {
-                modele_materials.clear()
                 modele_materials.set(child.id, child.material)
                 child.material = standard
 
@@ -324,7 +324,7 @@ function afficherMasquerTextureGLTF() {
     }
     
     test = !test
-    console.log(test)
+    console.log(modele_materials)
     
 }
 
