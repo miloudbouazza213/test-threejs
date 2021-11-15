@@ -26,8 +26,8 @@ body {
 
 
 .visu {
-    width: 500px;
-    height: 500px;
+    width: 1000px;
+    height: 1000px;
     background: #000;
     box-sizing: border-box;
   }

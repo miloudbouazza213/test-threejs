@@ -21,7 +21,8 @@ import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js'
 
 //affiche une barre lateral qui peut etre utile pour le developpement
-import { GUI } from 'three/examples/jsm/libs/dat.gui.module'
+// ou a travailler pour afficher des fonctions de visualisation
+import { color, GUI } from 'three/examples/jsm/libs/dat.gui.module'
 
 
 
@@ -66,14 +67,15 @@ animate();
 
 
 // // gui
-// const gui = new GUI()
-// const modeleFolder = gui.addFolder('modele');
+const gui = new GUI()
+
 
 // dossier gui
-// const helperFolder = gui.addFolder('helper');
+const modeleFolder = gui.addFolder('modele');
+const helperFolder = gui.addFolder('helper');
 
-// modeleFolder.open();
-// helperFolder.open();
+modeleFolder.open();
+helperFolder.open();
 
 
 
@@ -102,7 +104,7 @@ const onProgress = function (xhr) {
     console.log((xhr.loaded / xhr.total * 100) + '%')
     progressBar.style.width = (xhr.loaded / xhr.total * 100) + '%';
 }
-    // en cas d'erreur de chargement 
+// en cas d'erreur de chargement 
 const onError = function () { };
 
 
@@ -195,7 +197,7 @@ async function chargerModeleGLTF(url_modele) {
 
 
     scene.add(modele);
-    console.log("donnee modele", donnee_modele)
+    console.log("donnee modele", modele)
 
     // box de delimitation de l'object (bounding box)
     const box = new THREE.Box3().setFromObject(modele);
@@ -230,8 +232,8 @@ async function chargerModeleGLTF(url_modele) {
     scene.add(axesHelper);
 
 
-    // helperFolder.add(boxhelp,'visible')
-    // helperFolder.add(axesHelper,'visible')
+    helperFolder.add(boxhelp, 'visible')
+    helperFolder.add(axesHelper, 'visible')
 
 
 }
@@ -255,7 +257,7 @@ function afficherMasquerTextureOBJ() {
         modele_sur_scene.traverse(function (child) {
             if (child.isMesh) {
                 child.material.forEach(
-                (material) => material.wireframe = afficher_texture 
+                    (material) => material.wireframe = afficher_texture
                 )
             }
         })
@@ -267,21 +269,64 @@ function afficherMasquerTextureOBJ() {
 //pour fichier gltf
 
 // affichage ou non des texture :
+// v1 affichage en wireframe
+// function afficherMasquerTextureGLTF() {
+//     let modele_sur_scene = scene.getObjectById(id_modele, true);
+//     if (modele_sur_scene) {
+//         modele_sur_scene.traverse(function (child) {
+//             if (child.isMesh) {
+//                 child.material.wireframe = afficher_texture
+//             }
+//         })
+//         afficher_texture = !afficher_texture
+
+//     }
+// }
+
+// version 2
+
+// material à mettre a la place de la texture (à paramettrer car mauvaise visibilité)
+let standard = new THREE.MeshStandardMaterial({ color: 'white' })
+// dictionnaire pour stocker les texture de l'objet et pouvoir les remettre
+let modele_materials = new Map();
+let test = false;
+
 function afficherMasquerTextureGLTF() {
-    //recuperer l'objet 3d de la scene (id = 0 ) car premier objet ajouté dasn la scene
+
     let modele_sur_scene = scene.getObjectById(id_modele, true);
-    if (modele_sur_scene) {
+
+
+    if (modele_sur_scene && test == false) {
+        //parcourir toute l'arboressence pour trouver les enfant de type mesh 
+        // contenant les texture et sauvegarder la texture avant de la retirer
         modele_sur_scene.traverse(function (child) {
+
             if (child.isMesh) {
-                child.material.wireframe = afficher_texture
+                modele_materials.clear()
+                modele_materials.set(child.id, child.material)
+                child.material = standard
+
             }
         })
-        afficher_texture = !afficher_texture
+
     }
+
+
+    if (modele_sur_scene && test == true) {
+
+        modele_sur_scene.traverse(function (child) {
+            if (child.isMesh) {
+                //remettre la texture sauvegardé
+                child.material = modele_materials.get(child.id)
+            }
+        })
+
+    }
+    
+    test = !test
+    console.log(test)
+    
 }
-
-
-
 
 /**
  * Fonction de redimentionnement dynamique si on utilise une autre façon
@@ -386,13 +431,13 @@ btn_plein_ecran.addEventListener("click", toggleFullScreen)
 
 
 function modele1() {
-    chargerModeleOBJ('indoor plant_02_obj/indoor plant_02.obj','indoor plant_02_obj/indoor plant_02.mtl').catch(error => {
+    chargerModeleGLTF('steampunk/scene.gltf').catch(error => {
         console.error(error);
     });
 
-
-
 }
+
+
 function modele2() {
     chargerModeleGLTF('porche/scene.gltf').catch(error => {
         console.error(error);
@@ -401,3 +446,7 @@ function modele2() {
 };
 
 
+//test :
+chargerModeleGLTF('steampunk/scene.gltf').catch(error => {
+    console.error(error);
+});
